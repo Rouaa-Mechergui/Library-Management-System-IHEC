@@ -1,0 +1,166 @@
+USE Bibli_BD;
+GO
+
+-- (Optionnel) Supprime la table si elle existe déjà
+IF OBJECT_ID('dbo.[MembershipUser]', 'U') IS NOT NULL
+  DROP TABLE dbo.[MembershipUser];
+GO
+
+-- Création de la table MembeshipRole (au cas où)
+IF OBJECT_ID('dbo.MembershipRole', 'U') IS NULL
+BEGIN
+  CREATE TABLE dbo.MembershipRole
+  (
+      RoleId   INT IDENTITY(1,1) PRIMARY KEY,
+      RoleName NVARCHAR(50) NOT NULL UNIQUE
+  );
+  INSERT INTO dbo.MembershipRole (RoleName) VALUES ('Admin'), ('Etudiant');
+END
+GO
+
+-- Création de la table MembershipUser
+CREATE TABLE dbo.[MembershipUser]
+(
+    UserId     INT IDENTITY(1,1)   PRIMARY KEY,
+    Nom        NVARCHAR(100)       NOT NULL,
+    Prenom     NVARCHAR(100)       NOT NULL,
+    Email      NVARCHAR(255)       NOT NULL UNIQUE,
+    MotDePasse NVARCHAR(255)       NOT NULL,
+    RoleId     INT                 NOT NULL
+        CONSTRAINT FK_User_Role REFERENCES dbo.MembershipRole(RoleId)
+);
+GO
+----------------------
+USE projet;
+GO
+
+-- 1) Récupérer le RoleId pour « Admin »
+DECLARE @AdminRoleId INT;
+SELECT @AdminRoleId = RoleId
+FROM dbo.MembershipRole
+WHERE RoleName = 'Admin';
+
+-- 2) Insérer un utilisateur avec ce rôle
+INSERT INTO dbo.[MembershipUser] (Nom, Prenom, Email, MotDePasse, RoleId)
+VALUES
+  (
+    'Super',               -- Nom
+    'Admin',               -- Prénom
+    'admin@votre-domaine.com',  -- Email
+    'P@ssw0rd!',           -- Mot de passe (stocké en clair ici, mieux le hasher en prod)
+    @AdminRoleId           -- RoleId = 1 pour « Admin »
+  );
+GO
+
+-- 3) Vérifier
+SELECT u.UserId, u.Nom, u.Prenom, u.Email, r.RoleName
+FROM dbo.[MembershipUser] u
+JOIN dbo.Role r
+  ON u.RoleId = r.RoleId
+WHERE r.RoleName = 'Admin';
+--------------------
+ALTER TABLE dbo.livres
+  ADD CONSTRAINT DF_livres_Prix DEFAULT(0) FOR Prix;
+-------------------------
+-- 1) Crée un séquence qui démarre à 551
+CREATE SEQUENCE dbo.LivresSeq 
+  AS INT 
+  START WITH 551 
+  INCREMENT BY 1;
+
+-- 2) Ajoute une valeur par défaut qui appelle la séquence
+ALTER TABLE dbo.livres
+ADD CONSTRAINT DF_livres_BIBID
+  DEFAULT NEXT VALUE FOR dbo.LivresSeq FOR BIBID;
+---------------------------------------------------
+ALTER TABLE dbo.livres ALTER COLUMN BIBID      INT            NULL;
+ALTER TABLE dbo.livres ALTER COLUMN ITEMID     INT            NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Code_barre NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN D_MODIF    DATETIME       NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Cote       NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Inventaire NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN epn        NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Locale     NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Staff_Note NVARCHAR(MAX)  NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Public_Note NVARCHAR(MAX) NULL;
+ALTER TABLE dbo.livres ALTER COLUMN ISBN_A     NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN ISBN_Z     NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Item_class NVARCHAR(100)  NULL;
+ALTER TABLE dbo.livres ALTER COLUMN _328_b     NVARCHAR(50)   NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Spécialité NVARCHAR(100)  NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Editeur    NVARCHAR(200)  NULL;
+ALTER TABLE dbo.livres ALTER COLUMN Prix       DECIMAL(18,2)  NULL;
+-------------------------------
+USE projet;
+GO
+
+SELECT 
+    dc.name AS DefaultConstraintName,
+    c.name  AS ColumnName
+FROM sys.default_constraints dc
+JOIN sys.columns c 
+  ON dc.parent_object_id = c.object_id
+ AND dc.parent_column_id = c.column_id
+WHERE OBJECT_NAME(dc.parent_object_id) = 'livres'
+  AND c.name = 'Prix';
+----------------------------------
+ALTER TABLE dbo.livres
+DROP CONSTRAINT DF_livres_Prix;
+------------------
+USE projet;
+GO
+
+-- 1) Supprimer la clé PK (à adapter au nom exact de votre contrainte)
+ALTER TABLE dbo.livres
+DROP CONSTRAINT PK_livres;
+
+-- 2) Supprimer l’ancienne colonne
+ALTER TABLE dbo.livres
+DROP COLUMN Id;
+
+-- 3) Recréer la colonne en IDENTITY
+ALTER TABLE dbo.livres
+ADD Id INT IDENTITY(551,1) NOT NULL;
+
+-- 4) Réinstaller la PK
+ALTER TABLE dbo.livres
+ADD CONSTRAINT PK_livres PRIMARY KEY (Id);
+---------------------------------------
+-- 1) ajoutez la colonne bit avec valeur par défaut = 1
+ALTER TABLE dbo.livres 
+ADD Disponible BIT NOT NULL
+    CONSTRAINT DF_livres_Disponible DEFAULT(1);
+----------------
+SELECT 
+  Id,
+  Titre        AS [Titre],
+  Auteur       AS [Auteur],
+  Nb_Page      AS [Nb. de pages],
+  D_CREATION   AS [Date d’édition],
+  CASE WHEN Disponible = 1 THEN 'Disponible' ELSE 'Non disponible' END AS [Statut]
+FROM dbo.livres
+-----------------------------
+CREATE TABLE dbo.Emprunts
+(
+  EmpruntId    INT           IDENTITY PRIMARY KEY,
+  UserId       INT           NOT NULL 
+                   REFERENCES dbo.[MembershipUser](UserId),
+  LivreId      INT           NOT NULL 
+                   REFERENCES dbo.livres(Id),
+  DateEmprunt  DATETIME      NOT NULL DEFAULT GETDATE(),
+  DateRetour   DATETIME      NULL
+);
+GO
+------------------------
+CREATE TABLE [projet].[dbo].[Wishlist] (
+    WishlistId   INT IDENTITY(1,1) PRIMARY KEY,
+    UserId       INT        NOT NULL,
+    Titre        NVARCHAR(255) NOT NULL,
+    Auteur       NVARCHAR(255) NOT NULL,
+    DateAjout    DATETIME   NOT NULL DEFAULT(GETDATE()),
+    CONSTRAINT FK_Wishlist_User FOREIGN KEY(UserId) REFERENCES dbo.[MembershipUser](UserId)
+);
+
+----------------------------
+ALTER TABLE [MembershipUser]
+ADD IsVerified BIT DEFAULT 0;

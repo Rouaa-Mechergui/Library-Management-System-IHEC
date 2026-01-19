@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C09701F2-47C1-426A-B27C-483CF1199D20}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>gestion_biblio_ihec</RootNamespace>
+    <AssemblyName>gestion biblio ihec</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseFormWithHeader.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DbHelper.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormAddBooks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAddBooks.Designer.cs">
+      <DependentUpon>FormAddBooks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormAdminEmprunts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAdminwhish.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAdminwhish.Designer.cs">
+      <DependentUpon>FormAdminwhish.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormBookSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBookSearch.Designer.cs">
+      <DependentUpon>FormBookSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormBookSearch2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBookSearchStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBookSearchStudent.Designer.cs">
+      <DependentUpon>FormBookSearchStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormBookUpdate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBookUpdate.Designer.cs">
+      <DependentUpon>FormBookUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormBookView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBookView.Designer.cs">
+      <DependentUpon>FormBookView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormConnexion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormConnexion.Designer.cs">
+      <DependentUpon>FormConnexion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormConnexionEtudiant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormConnexionEtudiant.Designer.cs">
+      <DependentUpon>FormConnexionEtudiant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDashboard.Designer.cs">
+      <DependentUpon>FormDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormDataInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormDataInfo.Designer.cs">
+      <DependentUpon>FormDataInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormInscriptionEtudiant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormInscriptionEtudiant.Designer.cs">
+      <DependentUpon>FormInscriptionEtudiant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormInspectUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormInspectUser.Designer.cs">
+      <DependentUpon>FormInspectUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormListeUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormListeUsers.Designer.cs">
+      <DependentUpon>FormListeUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormLogoutEtudiant.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormLogoutEtudiant.Designer.cs">
+      <DependentUpon>FormLogoutEtudiant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormPlaceOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPlaceOrder.Designer.cs">
+      <DependentUpon>FormPlaceOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormReturnBook.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormReturnBook.Designer.cs">
+      <DependentUpon>FormReturnBook.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSignoutAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSignoutAdmin.Designer.cs">
+      <DependentUpon>FormSignoutAdmin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormStudentDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormStudentDashboard.Designer.cs">
+      <DependentUpon>FormStudentDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormUpdateStore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormUpdateStore.Designer.cs">
+      <DependentUpon>FormUpdateStore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormWelcome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormWelcome.Designer.cs">
+      <DependentUpon>FormWelcome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formwishlist.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formwishlist.Designer.cs">
+      <DependentUpon>Formwishlist.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoundedButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RoundedTextBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormAdminEmprunts.resx">
+      <DependentUpon>FormAdminEmprunts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormAdminwhish.resx">
+      <DependentUpon>FormAdminwhish.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBookSearch.resx">
+      <DependentUpon>FormBookSearch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBookSearch2.resx">
+      <DependentUpon>FormBookSearch2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBookSearchStudent.resx">
+      <DependentUpon>FormBookSearchStudent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBookUpdate.resx">
+      <DependentUpon>FormBookUpdate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBookView.resx">
+      <DependentUpon>FormBookView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormConnexion.resx">
+      <DependentUpon>FormConnexion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormConnexionEtudiant.resx">
+      <DependentUpon>FormConnexionEtudiant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDashboard.resx">
+      <DependentUpon>FormDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDataInfo.resx">
+      <DependentUpon>FormDataInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormInscriptionEtudiant.resx">
+      <DependentUpon>FormInscriptionEtudiant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormInspectUser.resx">
+      <DependentUpon>FormInspectUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormListeUsers.resx">
+      <DependentUpon>FormListeUsers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormLogoutEtudiant.resx">
+      <DependentUpon>FormLogoutEtudiant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPlaceOrder.resx">
+      <DependentUpon>FormPlaceOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormReturnBook.resx">
+      <DependentUpon>FormReturnBook.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSignoutAdmin.resx">
+      <DependentUpon>FormSignoutAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormStudentDashboard.resx">
+      <DependentUpon>FormStudentDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormUpdateStore.resx">
+      <DependentUpon>FormUpdateStore.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormWelcome.resx">
+      <DependentUpon>FormWelcome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formwishlist.resx">
+      <DependentUpon>Formwishlist.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image 1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image 2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image 3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image 4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\biblio.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image6.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_10.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_12.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_11.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Eye.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_13.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\image_14.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
